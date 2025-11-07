@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    const monthlySales = [1200, 1500, 1700, 1300, 2100, 800, 900, 1800, 1900, 2500, 2300, 1600];
+    //retourne le total des ventes
+         function calculateTotalSales(sales) {
+         return sales.reduce((total, val) => total + val, 0);
+    }
+    // calcule et retourne la moyenne mensuelle des ventes
+        function calculateAverageSales(sales) {
+        return (calculateTotalSales(sales) / sales.length).toFixed(2);
+    }
+    //retourne l'indice (ou le mois correspondant) des meilleures ventes
+    function findBestMonth(sales) {
+      const maxSale = Math.max(...sales);
+      const index = sales.indexOf(maxSale);
+      return { month: index + 1, value: maxSale };
+    }
+
+    </script>
+</body>
+</html>

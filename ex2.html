@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <h2>Bibliothèque</h2>
+  <div id="result"></div>
+    <script>
+    // Classe Book
+    class Book {
+      constructor(title, author, year) {
+        this.title = title;
+        this.author = author;
+        this.year = year;
+      }
+    }
+    // Classe Library
+    class Library {
+      constructor() {
+        this.books = [];
+      }
+    // Ajouter un livre
+      addBook(book) {
+        this.books.push(book);
+      }
+
+    // Trouver livres par auteur
+      findBooksByAuthor(author) {
+        return this.books.filter(b => b.author.toLowerCase() === author.toLowerCase());
+    }
+
+    // affiche tous les livres avec leur titre et auteur seulement  
+    displaySummary() {
+        return this.books.map(b => `${b.title} — ${b.author}`).join("<br>");
+      }
+  
+    //retourne le nombre de livres pour un auteur donné. 
+    countBooksByAuthor(author) {
+        return this.findBooksByAuthor(author).length;
+    }
+    //le livre le plus ancien de la bibliothèque.
+    getOldestBook() {
+    return this.books.reduce((oldest, current) => {
+    if (current.year < oldest.year) {
+      return current;
+    } else {
+      return oldest;
+    }
+  });
+}
+    //supprimer un livre par son titre.
+    removeBook(title) {
+        this.books = this.books.filter(b => b.title.toLowerCase() !== title.toLowerCase());
+      }
+    }
+    const book1 = new Book("1984", "George Orwell", 1949);
+    const book2 = new Book("L'Étranger", "Albert Camus", 1942);
+    const book3 = new Book("Harry Potter", "J.K. Rowling", 1997);
+    const book4 = new Book("Le Petit Prince", "Antoine de Saint-Exupéry", 1943);
+
+    const myLibrary = new Library();
+    myLibrary.addBook(book1);
+    myLibrary.addBook(book2);
+    myLibrary.addBook(book3);
+    myLibrary.addBook(book4);
+
+    let output = "";
+
+    output += "<strong>Tous les livres :</strong><br>" + myLibrary.displaySummary() + "<br><br>";
+
+    const camusBooks = myLibrary.findBooksByAuthor("Albert Camus");
+    output += "<strong>Livres de Albert Camus :</strong><br>" +
+    camusBooks.map(b => `${b.title} (${b.year})`).join("<br>") + "<br><br>";
+
+    output += "<strong>Nombre de livres de J.K. Rowling :</strong> " + 
+      myLibrary.countBooksByAuthor("J.K. Rowling") + "<br><br>";
+
+    const oldest = myLibrary.getOldestBook();
+    output += "<strong>Livre le plus ancien :</strong> " + 
+      `${oldest.title} — ${oldest.author} (${oldest.year})<br><br>`;
+
+    myLibrary.removeBook("1984");
+    output += "<strong>Après suppression de '1984' :</strong><br>" + 
+      myLibrary.displaySummary();
+
+    document.getElementById("result").innerHTML = output;
+    
+
+    </script>
+</body>
+</html>

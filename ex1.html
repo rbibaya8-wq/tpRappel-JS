@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercice 1 - Student</title>
+</head>
+<body>
+  <h2>Liste des étudiants</h2>
+  <div id="result"></div>
+
+  <script>
+    //class Student
+    class Student {
+      constructor(name, age) {
+        this.name = name;
+        this.age = age;
+        this.grades = [];
+      }
+      //ajout grade
+       addGrade(grade) {
+        this.grades.push(grade);
+      }
+      //moye
+        getAverageGrade() {
+        if (this.grades.length === 0) return 0;
+        const total = this.grades.reduce((acc, val) => acc + val, 0);
+        return (total / this.grades.length).toFixed(2);
+      }
+
+    }
+    const students = [
+    new Student("hanae", 20),
+    new Student("Sara", 19),
+    new Student("amine", 22),
+    new Student("marwa", 20)
+    ];
+    students[0].grades = [10, 12, 15];
+    students[1].grades = [14, 18, 13];
+    students[2].grades = [9, 11, 10];
+    students[3].grades = [16, 17, 15];
+    // Afficher nom et moyenne
+    let output = "<strong>Nom — Moyenne</strong><br>";
+    students.forEach(s => {
+      output += `${s.name} - ${s.getAverageGrade()}<br>`;
+    });
+
+    const totalMoyenne = students.reduce((acc, s) => acc + parseFloat(s.getAverageGrade()), 0);
+    const moyenneClasse = (totalMoyenne / students.length).toFixed(2);
+    output += `<br><strong>Moyenne de la classe :</strong> ${moyenneClasse}<br>`;
+    //rechercher amine
+    const amine = students.find(s => s.name === "amine");
+    output += `<br><strong>Étudiant trouve :</strong> ${amine.name} (${amine.getAverageGrade()})<br>`;
+    //Etudiants avec moyenne >12
+    const EtudiantsPlus12 = students.filter(s => s.getAverageGrade() >= 12);
+    output += `<br><strong>Étudiants avec moyenne > 12 :</strong><br>`;
+    EtudiantsPlus12.forEach(s => {
+      output += `${s.name} — ${s.getAverageGrade()}<br>`;
+    });
+    //Triez les étudiants par note décroissante puis affichez-les.
+    const sortEtudiant = [...students].sort((a, b) => b.getAverageGrade() - a.getAverageGrade());
+    output += `<br><strong>Tri par moyenne décroissante :</strong><br>`;
+    sortEtudiant.forEach(s => {
+      output += `${s.name} — ${s.getAverageGrade()}<br>`;
+    });
+
+    document.getElementById("result").innerHTML = output;
+
+
+
+
+
+
+
+
+
+  </script>
+</body>
+</html>

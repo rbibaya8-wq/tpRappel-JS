@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //class product    
+    class Product {
+    constructor(name, price, category) {
+        this.name = name;
+        this.price = price;
+        this.category = category;
+      }
+    }
+    //class Store
+    class Store {
+      constructor() {
+        this.inventory = [];
+      }
+    //ajout product 
+    addProduct(product) {
+        this.inventory.push(product);
+    }
+    //filtrer par categorie
+    filterByCategory(category) {
+        return this.inventory.filter(p => p.category.toLowerCase() === category.toLowerCase());
+      }
+    // calculer la valeur totale  de l’inventaire. 
+    calculateTotalInventoryValue() {
+        return this.inventory.reduce((total, p) => total + p.price, 0).toFixed(2);
+    }
+    //Afficher inventaire:
+    displayInventory() {
+        return this.inventory
+          .map(p => `${p.name} — ${p.category} — ${p.price} DH`)
+          .join("<br>");
+      }
+    // retourne tous les produits dont le nom contient le nom 
+    searchByName(name) {
+        return this.inventory.filter(p =>
+        p.name.toLowerCase().includes(name.toLowerCase())
+        );
+      }
+    //retourne tous les produits dont le prix est compris entre min et max.  
+      filterByPrice(min, max) {
+        return this.inventory.filter(p => p.price >= min && p.price <= max);
+      }
+    // retourne le produit le plus cher
+        mostExpensiveProduct() {
+        return this.inventory.reduce((max, p) =>
+          p.price > max.price ? p : max
+        );
+      }
+    // retourne le prix moyen de tous les produits. 
+     averagePrice() {
+        if (this.inventory.length === 0) return 0;
+        const total = this.inventory.reduce((acc, p) => acc + p.price, 0);
+        return (total / this.inventory.length).toFixed(2);
+      }
+    }
+    //test
+    const store = new Store();
+
+    // Ajouter des produits
+    store.addProduct(new Product("Chaussures Nike", 800, "Sport"));
+    store.addProduct(new Product("T-shirt Adidas", 250, "Sport"));
+    store.addProduct(new Product("Veste Zara", 1200, "Mode"));
+    store.addProduct(new Product("Pantalon Levi's", 600, "Mode"));
+    store.addProduct(new Product("Casquette Puma", 150, "Accessoire"));
+
+    console.log("Inventaire du magasin :");
+    console.log(store.displayInventory());
+
+    console.log("\nProduits de categorie 'Mode' :");
+    console.log(store.filterByCategory("Mode"));
+
+    console.log(`\nValeur totale de l'inventaire : ${store.calculateTotalInventoryValue()} DH`);
+
+    console.log("\nResultat de recherche 'Nike' :");
+    console.log(store.searchByName("Nike"));
+
+    console.log("\nProduits entre 200 et 800 DH :");
+    console.log(store.filterByPrice(200, 800));
+
+    console.log("\nProduit le plus cher :");
+    console.log(store.mostExpensiveProduct());
+
+    console.log(`\nPrix moyen des produits : ${store.averagePrice()} DH`);
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
